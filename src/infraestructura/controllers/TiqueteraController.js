@@ -1,6 +1,5 @@
 import TiqueteraRepositoryMongo from "../repositories/TiqueteraRepositoryMongo.js";
 
-// Importamos los casos de uso
 import CreateTiquetera from "../../application/use-cases/tiqueteras/CreateTiquetera.js";
 import GetTiquetera from "../../application/use-cases/tiqueteras/GetTiquetera.js";
 import GetTiqueteraById from "../../application/use-cases/tiqueteras/GetTiqueteraById.js";
@@ -9,7 +8,6 @@ import DeleteTiquetera from "../../application/use-cases/tiqueteras/DeleteTiquet
 
 const repo = new TiqueteraRepositoryMongo();
 
-// Crear una tiquetera
 export const createTiquetera = async (req, res) => {
   try {
     const useCase = new CreateTiquetera(repo);
@@ -20,7 +18,6 @@ export const createTiquetera = async (req, res) => {
   }
 };
 
-// Listar todas
 export const getTiqueteras = async (req, res) => {
   try {
     const useCase = new GetTiquetera(repo);
@@ -31,7 +28,6 @@ export const getTiqueteras = async (req, res) => {
   }
 };
 
-// Obtener por ID
 export const getTiqueteraById = async (req, res) => {
   try {
     const useCase = new GetTiqueteraById(repo);
@@ -43,9 +39,9 @@ export const getTiqueteraById = async (req, res) => {
   }
 };
 
-// Actualizar por ID (incrementa totalTransacciones)
 export const updateTiquetera = async (req, res) => {
   try {
+    console.log("BODY EN EL CONTROLADOR:", req.body); // debug
     const useCase = new UpdateTiquetera(repo);
     const result = await useCase.execute(req.params.id, req.body);
     res.json(result);
@@ -54,7 +50,6 @@ export const updateTiquetera = async (req, res) => {
   }
 };
 
-// Eliminar por ID
 export const deleteTiquetera = async (req, res) => {
   try {
     const useCase = new DeleteTiquetera(repo);

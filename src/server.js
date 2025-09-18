@@ -4,10 +4,10 @@ import app from "./app.js";
 
 dotenv.config();
 
-const PORT = process.env.PORT || 3000; // 👈 ahora 3000 por defecto
+const PORT = process.env.PORT || 3000; 
 
 connectDB().then(() => {
   app.listen(PORT, () => {
-    console.log(`🚀 Servidor corriendo en http://localhost:${PORT}`);
+    console.log(` Servidor corriendo en http://localhost:${PORT}`);
   });
 });

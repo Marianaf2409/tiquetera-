@@ -4,14 +4,19 @@ export default class UpdateTiquetera {
   }
 
   async execute(id, data) {
+    console.log("DATA QUE LLEGA AL USECASE:", data); // debug
+
     // Buscar la tiquetera por ID
     const tiquetera = await this.tiqueteraRepository.findById(id);
     if (!tiquetera) throw new Error("Tiquetera no encontrada");
 
-    // Cada vez que se actualiza, incrementar totalTransacciones
-    data.totalTransacciones = (tiquetera.totalTransacciones || 0) + 1;
+    // Mantener todos los datos y forzar incremento de transacciones
+    const updateData = {
+      ...data,
+      totalTransacciones: (tiquetera.totalTransacciones || 0) + 1
+    };
 
-    // Guardar actualización en la BD
-    return await this.tiqueteraRepository.update(id, data);
+    console.log("DATA ANTES DE UPDATE:", updateData); // debug
+    return await this.tiqueteraRepository.update(id, updateData);
   }
 }

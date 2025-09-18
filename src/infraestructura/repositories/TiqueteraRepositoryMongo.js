@@ -6,7 +6,8 @@ export default class TiqueteraRepository {
       nroTiquetera: tiqueteraEntidad.nroTiquetera,
       cliente: tiqueteraEntidad.cliente,
       saldo: tiqueteraEntidad.saldo,
-      totalTransacciones: tiqueteraEntidad.totalTransacciones
+      totalTransacciones: tiqueteraEntidad.totalTransacciones,
+      observaciones: tiqueteraEntidad.observaciones
     });
     return await tiqueteraDoc.save();
   }
@@ -20,7 +21,8 @@ export default class TiqueteraRepository {
   }
 
   async update(id, data) {
-    return await TiqueteraModel.findByIdAndUpdate(id, data, { new: true });
+    console.log("DATA EN EL REPO:", data); // debug
+    return await TiqueteraModel.findByIdAndUpdate(id, { $set: data }, { new: true });
   }
 
   async delete(id) {
